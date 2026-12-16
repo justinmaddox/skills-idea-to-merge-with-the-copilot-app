@@ -16,10 +16,5 @@ Project context Copilot should apply to every session in this repository.
 
 ## Persistence and hydration rules
 
-<!-- TODO (Step 2): add the two project rules this app depends on.
-     Replace this TODO with concrete guidance covering:
-       1. how bookmarks are persisted in the browser, and
-       2. where that browser-only code is allowed to run so the
-          static build never touches browser APIs. -->
-
-_TODO: complete the persistence and hydration rules above._
+- Persistence: bookmarks are stored in the browser's `localStorage`. There is no server or database.
+- Hydration: browser-only code (anything touching `localStorage` or other browser APIs) must run behind a `client:load` boundary, so server-side rendering and the static build never access `localStorage`.
